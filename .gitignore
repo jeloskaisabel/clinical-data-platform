@@ -1,0 +1,13 @@
+# Never commit patient data, the private key or generated databases
+data/
+*.csv
+# Invented rows for tests and reviewers are the only CSVs allowed
+!sample/*.csv
+*.zip
+*.db
+.secret*
+rejects/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
