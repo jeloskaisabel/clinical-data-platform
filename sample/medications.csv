@@ -1,0 +1,25 @@
+START,STOP,PATIENT,PAYER,ENCOUNTER,CODE,DESCRIPTION,BASE_COST,PAYER_COVERAGE,DISPENSES,TOTALCOST,REASONCODE,REASONDESCRIPTION
+2010-03-10T10:00:00Z,,patient-01,payer-1,visit-022,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-02,payer-1,visit-023,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-03,payer-1,visit-024,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-04,payer-1,visit-025,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-05,payer-1,visit-026,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-06,payer-1,visit-027,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-07,payer-1,visit-028,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-08,payer-1,visit-029,M-2,metformin hydrochloride 500 MG Oral Tablet,10.00,5.00,1,10.00,,
+2010-03-10T10:00:00Z,,patient-09,payer-1,visit-030,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T23:30:00Z,,patient-10,payer-1,visit-031,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-11,payer-1,visit-032,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-12,payer-1,visit-033,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-13,payer-1,visit-034,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-14,payer-1,visit-035,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-15,payer-1,visit-036,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-16,payer-1,visit-037,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-17,payer-1,visit-038,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-18,payer-1,visit-039,S-1,Simvastatin 15 MG Oral Tablet,10.00,5.00,1,10.00,,
+2010-03-10T10:00:00Z,,patient-19,payer-1,visit-040,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-20,payer-1,visit-041,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-03-10T10:00:00Z,,patient-21,payer-1,visit-042,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2013-03-10T10:00:00Z,,patient-09,payer-1,visit-043,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2012-03-10T10:00:00Z,,patient-13,payer-1,visit-044,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes
+2010-13-40T10:00:00Z,,patient-18,payer-1,visit-045,M-1,24 HR Metformin hydrochloride 750 MG Extended Release Oral Tablet,10.00,5.00,1,10.00,44054006,Diabetes

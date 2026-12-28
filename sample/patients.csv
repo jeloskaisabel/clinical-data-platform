@@ -1,0 +1,22 @@
+Id,BIRTHDATE,DEATHDATE,SSN,DRIVERS,PASSPORT,PREFIX,FIRST,LAST,SUFFIX,MAIDEN,MARITAL,RACE,ETHNICITY,GENDER,BIRTHPLACE,ADDRESS,CITY,STATE,COUNTY,ZIP,LAT,LON,HEALTHCARE_EXPENSES,HEALTHCARE_COVERAGE
+patient-01,1992-03-10,,999-00-0001,S99900001,X99900001,Mx.,First01,Last01,,,S,white,nonhispanic,F,Sampletown,1 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-02,1952-06-15,,999-00-0002,S99900002,X99900002,Mx.,First02,Last02,,,M,white,nonhispanic,M,Sampletown,2 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-03,1953-06-15,,999-00-0003,S99900003,X99900003,Mx.,First03,Last03,,,S,white,nonhispanic,F,Sampletown,3 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-04,1954-06-15,,999-00-0004,S99900004,X99900004,Mx.,First04,Last04,,,M,white,nonhispanic,M,Sampletown,4 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-05,1955-06-15,,999-00-0005,S99900005,X99900005,Mx.,First05,Last05,,,S,white,nonhispanic,F,Sampletown,5 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-06,1956-06-15,,999-00-0006,S99900006,X99900006,Mx.,First06,Last06,,,M,white,nonhispanic,M,Sampletown,6 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-07,1957-06-15,,999-00-0007,S99900007,X99900007,Mx.,First07,Last07,,,S,white,nonhispanic,F,Sampletown,7 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-08,1958-06-15,,999-00-0008,S99900008,X99900008,Mx.,First08,Last08,,,M,white,nonhispanic,M,Sampletown,8 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-09,1959-06-15,,999-00-0009,S99900009,X99900009,Mx.,First09,Last09,,,S,white,nonhispanic,F,Sampletown,9 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-10,1960-06-15,,999-00-0010,S99900010,X99900010,Mx.,First10,Last10,,,M,white,nonhispanic,M,Sampletown,10 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-11,1961-06-15,,999-00-0011,S99900011,X99900011,Mx.,First11,Last11,,,S,white,nonhispanic,F,Sampletown,11 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-12,1962-06-15,,999-00-0012,S99900012,X99900012,Mx.,First12,Last12,,,M,white,nonhispanic,M,Sampletown,12 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-13,1992-03-11,,999-00-0013,S99900013,X99900013,Mx.,First13,Last13,,,S,white,nonhispanic,F,Sampletown,13 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-14,1964-06-15,,999-00-0014,S99900014,X99900014,Mx.,First14,Last14,,,M,white,nonhispanic,M,Sampletown,14 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-15,1965-06-15,,999-00-0015,S99900015,X99900015,Mx.,First15,Last15,,,S,white,nonhispanic,F,Sampletown,15 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-16,1966-06-15,,999-00-0016,S99900016,X99900016,Mx.,First16,Last16,,,M,white,nonhispanic,M,Sampletown,16 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-17,1967-06-15,,999-00-0017,S99900017,X99900017,Mx.,First17,Last17,,,S,white,nonhispanic,F,Sampletown,17 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-18,1968-06-15,,999-00-0018,S99900018,X99900018,Mx.,First18,Last18,,,M,white,nonhispanic,M,Sampletown,18 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-19,1969-06-15,,999-00-0019,S99900019,X99900019,Mx.,First19,Last19,,,S,white,nonhispanic,F,Sampletown,19 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-20,1970-06-15,,999-00-0020,S99900020,X99900020,Mx.,First20,Last20,,,M,white,nonhispanic,M,Sampletown,20 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
+patient-21,,,999-00-0021,S99900021,X99900021,Mx.,First21,Last21,,,S,white,nonhispanic,F,Sampletown,21 Example Street,Sampletown,Sample State,Sample County,00000,0.0,0.0,1000.00,500.00
