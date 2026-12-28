@@ -12,7 +12,7 @@ WITH
 first_metformin AS (
     SELECT patient, MIN(start) AS first_date
     FROM medications
-    WHERE generic_name = 'metformin'
+    WHERE generic_name LIKE '%metformin%'
     GROUP BY patient
 )
 -- Part 5: count patients, not rows. Parts 2 to 4 below decide who is counted.
