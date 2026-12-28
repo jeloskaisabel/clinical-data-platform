@@ -1,4 +1,4 @@
-"""Cleaning rules. Jeloska writes these; each rule is a small function we can test."""
+"""Cleaning rules. Each rule is a small function with its own tests."""
 
 import math
 import re
