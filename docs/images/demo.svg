@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" role="img" aria-label="Terminal output: pipeline report, answer, reject log and API replies on the sample patients">
+<rect width="760" height="504" rx="10" fill="#12181f"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+<g font-family="Menlo,Consolas,monospace" font-size="13">
+<text x="20" y="56" fill="#7fd4e4" xml:space="preserve">$ uv run python -m clinic.pipeline --data sample --db sample.db</text>
+<text x="20" y="76" fill="#d7dee6" xml:space="preserve">file                  read       saved    rejected     removed</text>
+<text x="20" y="96" fill="#d7dee6" xml:space="preserve">patients                21          20           1           0</text>
+<text x="20" y="116" fill="#d7dee6" xml:space="preserve">conditions              21          20           1           0</text>
+<text x="20" y="136" fill="#d7dee6" xml:space="preserve">medications             24          22           2           0</text>
+<text x="20" y="156" fill="#d7dee6" xml:space="preserve">observations            28          24           3           1</text>
+<text x="20" y="176" fill="#d7dee6" xml:space="preserve"></text>
+<text x="20" y="196" fill="#7fd4e4" xml:space="preserve">$ sqlite3 sample.db &lt; clinic/question.sql</text>
+<text x="20" y="216" fill="#d7dee6" xml:space="preserve">12</text>
+<text x="20" y="236" fill="#d7dee6" xml:space="preserve"></text>
+<text x="20" y="256" fill="#7fd4e4" xml:space="preserve">$ sqlite3 sample.db &quot;SELECT * FROM rejects LIMIT 6&quot;</text>
+<text x="20" y="276" fill="#d7dee6" xml:space="preserve">patients|21|rejected|blank BIRTHDATE</text>
+<text x="20" y="296" fill="#d7dee6" xml:space="preserve">conditions|19|rejected|unknown patient</text>
+<text x="20" y="316" fill="#d7dee6" xml:space="preserve">medications|21|rejected|unknown patient</text>
+<text x="20" y="336" fill="#d7dee6" xml:space="preserve">medications|24|rejected|invalid START</text>
+<text x="20" y="356" fill="#d7dee6" xml:space="preserve">observations|23|rejected|unknown patient</text>
+<text x="20" y="376" fill="#d7dee6" xml:space="preserve">observations|26|removed|repeated row</text>
+<text x="20" y="396" fill="#d7dee6" xml:space="preserve"></text>
+<text x="20" y="416" fill="#7fd4e4" xml:space="preserve">$ curl &quot;http://127.0.0.1:8000/count?diagnosis=44054006&quot;</text>
+<text x="20" y="436" fill="#d7dee6" xml:space="preserve">{&quot;patients&quot;: 18}</text>
+<text x="20" y="456" fill="#7fd4e4" xml:space="preserve">$ curl &quot;http://127.0.0.1:8000/count?lab=4548-4&amp;above=5.7&amp;below=5.9&quot;</text>
+<text x="20" y="476" fill="#ffb86b" xml:space="preserve">{&quot;error&quot;: &quot;Refused: fewer than 10 patients match.&quot;}</text>
+</g></svg>
