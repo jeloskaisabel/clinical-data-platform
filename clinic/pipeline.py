@@ -5,28 +5,36 @@ Usage: uv run python -m clinic.pipeline --data path/to/folder [--db clinic.db]
 
 import argparse
 import csv
+import hashlib
 import sqlite3
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from clinic.clean import generic_name, parse_date, parse_number
+from clinic.clean import (
+    UNIT_RULES,
+    generic_name,
+    is_repeat,
+    parse_date,
+    parse_number,
+    to_standard_unit,
+)
+
+from clinic.privacy import load_key, pseudonym
 
 
 @dataclass(frozen=True)
 class Table:
-    """What we keep from one CSV file. Columns not listed here are never stored."""
+    """What we keep from one CSV file. Identifiers are handled apart, in PSEUDONYMS."""
 
     columns: tuple[str, ...]
     required: tuple[str, ...]  # a row without one of these is rejected
     dates: tuple[str, ...]
 
 
-# Names, addresses, coordinates and ID numbers such as SSN are left out on purpose.
 TABLES = {
     "patients": Table(
-        columns=("Id", "BIRTHDATE", "DEATHDATE", "MARITAL", "RACE", "ETHNICITY", "GENDER",
-                 "HEALTHCARE_EXPENSES", "HEALTHCARE_COVERAGE"),
+        columns=("Id", "BIRTHDATE", "DEATHDATE", "MARITAL", "RACE", "ETHNICITY", "GENDER"),
         required=("Id", "BIRTHDATE"),
         dates=("BIRTHDATE", "DEATHDATE"),
     ),
@@ -53,6 +61,23 @@ TABLES = {
 ADDED = {
     "medications": ("generic_name", "DESCRIPTION", generic_name),
     "observations": ("value_number", "VALUE", parse_number),
+}
+
+# Columns stored only as made-up IDs: file -> {stored column: (kind, original columns)}.
+RECORD_IDS = {"PATIENT": ("patient", ("PATIENT",)), "ENCOUNTER": ("encounter", ("ENCOUNTER",))}
+PSEUDONYMS = {
+    "patients": {
+        "Id": ("patient", ("Id",)),
+        "NAME": ("name", ("FIRST", "LAST", "MAIDEN")),
+        "ADDRESS": ("address", ("ADDRESS", "CITY", "STATE", "COUNTY", "ZIP", "LAT", "LON")),
+        "BIRTHPLACE": ("birthplace", ("BIRTHPLACE",)),
+        "SSN": ("ssn", ("SSN",)),
+        "DRIVERS": ("license", ("DRIVERS",)),
+        "PASSPORT": ("passport", ("PASSPORT",)),
+    },
+    "conditions": RECORD_IDS,
+    "medications": {**RECORD_IDS, "PAYER": ("payer", ("PAYER",))},
+    "observations": RECORD_IDS,
 }
 
 
@@ -82,37 +107,79 @@ def clean_row(raw: dict, table: Table) -> tuple[dict, list[str], str | None]:
     return row, corrections, None
 
 
-def load_file(connection: sqlite3.Connection, folder: Path, name: str) -> dict:
-    """Load one CSV file and return how many rows each rule affected."""
+def key_of(raw: dict) -> bytes:
+    """Return a short code of the whole row, to keep memory low with 1.5M rows."""
+    return hashlib.blake2b("\x1f".join(raw.values()).encode(), digest_size=16).digest()
+
+
+def standardize_unit(row: dict, standards: dict[str, str]) -> tuple[str | None, str | None]:
+    """Convert a numeric lab result in place. Return the correction made and the reject reason.
+
+    `standards` holds the one unit accepted for each test. A test without a rule in
+    UNIT_RULES gets the first unit found in the file.
+    """
+    written = row["UNITS"]
+    row["value_number"], row["UNITS"] = to_standard_unit(row["CODE"], row["value_number"], written)
+    if standards.setdefault(row["CODE"], row["UNITS"]) != row["UNITS"]:
+        return None, "unexpected unit"
+    if row["UNITS"] != written:
+        return f"corrected: {row['CODE']} from {written} to {row['UNITS']}", None
+    return None, None
+
+
+def load_file(
+    connection: sqlite3.Connection, folder: Path, name: str, known: set[str], key: bytes
+) -> dict:
+    """Load one CSV file and return how many rows each rule affected.
+
+    `known` holds the ids of the saved patients. Loading patients.csv fills it.
+    """
     table = TABLES[name]
     counts = {"read": 0, "saved": 0, "rejected": 0, "removed": 0}
     rules: Counter = Counter()
+    seen: set[bytes] = set()
+    standards = {code: unit for (code, _), (unit, _, _) in UNIT_RULES.items()}
     added, source, rule = ADDED.get(name, (None, None, None))
-    stored = table.columns + ((added,) if added else ())
+    private = PSEUDONYMS[name]
+    stored = list(dict.fromkeys((*table.columns, *([added] if added else []), *private)))
+    originals = [column for _, columns in private.values() for column in columns]
+    needed = dict.fromkeys((*table.columns, *originals))
     connection.execute(f"CREATE TABLE {name} ({', '.join(stored)})")
     insert = f"INSERT INTO {name} VALUES ({', '.join('?' * len(stored))})"
 
     with (folder / f"{name}.csv").open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
-        missing = [column for column in table.columns if column not in (reader.fieldnames or [])]
+        missing = [column for column in needed if column not in (reader.fieldnames or [])]
         if missing:
             raise SystemExit(f"{name}.csv: missing columns: {', '.join(missing)}")
         # Row 1 is the first row after the header.
         for number, raw in enumerate(reader, start=1):
             counts["read"] += 1
             row, corrections, reason = clean_row(raw, table)
-            if reason:
-                counts["rejected"] += 1
-                rules[f"rejected: {reason}"] += 1
-                connection.execute(
-                    "INSERT INTO rejects VALUES (?, ?, 'rejected', ?)", (name, number, reason)
-                )
-                continue
-            if added:
+            if not reason and name != "patients" and row["PATIENT"] not in known:
+                reason = "unknown patient"
+            if added and not reason:
                 row[added] = rule(row[source])
                 if row[added] is not None:
                     corrections.append(f"added: {added} from {source}")
-            connection.execute(insert, tuple(row.values()))
+            if not reason and row.get("value_number") is not None:
+                correction, reason = standardize_unit(row, standards)
+                corrections += [correction] if correction else []
+            action = "rejected"
+            if not reason and is_repeat(key_of(raw), seen):
+                action, reason = "removed", "repeated row"
+            if reason:
+                counts[action] += 1
+                rules[f"{action}: {reason}"] += 1
+                connection.execute(
+                    "INSERT INTO rejects VALUES (?, ?, ?, ?)", (name, number, action, reason)
+                )
+                continue
+            if name == "patients":
+                known.add(row["Id"])
+            for column, (kind, columns) in private.items():
+                row[column] = pseudonym(key, kind, *(raw[original] for original in columns))
+            connection.execute(insert, [row[column] for column in stored])
             counts["saved"] += 1
             rules.update(corrections)
     return {**counts, "rules": rules}
@@ -124,13 +191,17 @@ def run(folder: Path, db: Path) -> dict[str, dict]:
     if missing:
         raise SystemExit(f"Missing files: {', '.join(missing)}")
 
+    key = load_key(db.parent / ".secret_key")
     # Work on a temporary file, so a failed run never damages the last good database.
     temporary = db.with_suffix(".tmp.db")
     temporary.unlink(missing_ok=True)
     connection = sqlite3.connect(temporary)
+    temporary.chmod(0o600)  # it holds birth dates, so only its owner can read it
     try:
         connection.execute("CREATE TABLE rejects (file, row_number, action, reason)")
-        report = {name: load_file(connection, folder, name) for name in TABLES}
+        known: set[str] = set()
+        # TABLES starts with patients, so every other file is checked against them.
+        report = {name: load_file(connection, folder, name, known, key) for name in TABLES}
         connection.commit()
     except BaseException:
         connection.close()

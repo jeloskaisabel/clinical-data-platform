@@ -82,3 +82,39 @@ def test_generic_name(raw, expected):
 )
 def test_parse_number(raw, expected):
     assert clean.parse_number(raw) == expected
+
+
+def test_is_repeat():
+    seen = set()
+    answers = [clean.is_repeat(key, seen) for key in (b"a", b"b", b"a", b"a", b"c")]
+    assert answers == [False, False, True, True, False]
+    assert seen == {b"a", b"b", b"c"}
+
+
+@pytest.mark.parametrize(
+    ("code", "value", "unit", "expected_value", "expected_unit"),
+    [
+        pytest.param("4548-4", 53, "mmol/mol", 7.0, "%", id="hba1c-converted"),
+        pytest.param("4548-4", 7.1, "%", 7.1, "%", id="already-standard"),
+        pytest.param("1742-6", 30, "[iU]/L", 30, "U/L", id="same-unit-other-spelling"),
+        pytest.param("10834-0", 2.7, "g/L", 2.7, "g/dL", id="wrong-label"),
+        pytest.param("0000-0", 5, "mg", 5, "mg", id="test-without-rule"),
+    ],
+)
+def test_to_standard_unit(code, value, unit, expected_value, expected_unit):
+    new_value, new_unit = clean.to_standard_unit(code, value, unit)
+    assert new_value == pytest.approx(expected_value, abs=0.01)
+    assert new_unit == expected_unit
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        pytest.param("Yaz 28 Day Pack", "drospirenone / ethinyl estradiol", id="brand"),
+        pytest.param("Warfarin Sodium 3 MG Oral Tablet", "warfarin", id="other-salt"),
+        pytest.param("ferrous sulfate 300 MG Oral Tablet", "ferrous sulfate", id="salt-is-the-drug"),
+        pytest.param("Unknownbrand 28 Day Pack", "unknownbrand 28 day pack", id="not-in-table"),
+    ],
+)
+def test_generic_name_from_the_table(raw, expected):
+    assert clean.generic_name(raw) == expected
